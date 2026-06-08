@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TieNetwork | Premium Webstore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--emerald:#10b981;--cyan:#22d3ee;--yellow:#facc15;--red:#ef4444;--blue:#38bdf8;}
+    *{scroll-behavior:smooth}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#07070b;color:#c9c7d1;}
+    .font-header{font-family:'Orbitron',sans-serif}.font-nav{font-family:'Rajdhani',sans-serif}
+    .premium-bg{background:radial-gradient(circle at 18% -5%,rgba(16,185,129,.28),transparent 30%),radial-gradient(circle at 84% 0%,rgba(56,189,248,.18),transparent 32%),linear-gradient(180deg,#080a10 0%,#09080d 42%,#050507 100%)}
+    .glass{background:linear-gradient(180deg,rgba(25,25,34,.82),rgba(13,13,19,.82));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 70px rgba(0,0,0,.35)}
+    .store-card{position:relative;overflow:hidden;transition:.25s ease;border:1px solid rgba(255,255,255,.08)}
+    .store-card:hover{transform:translateY(-4px);border-color:rgba(16,185,129,.35);box-shadow:0 18px 50px rgba(16,185,129,.09)}
+    .shine:before{content:"";position:absolute;inset:-1px;background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.08) 35%,transparent 70%);transform:translateX(-100%);transition:.65s ease}.shine:hover:before{transform:translateX(100%)}
+    .crate-whitegray{--accent:#e5e7eb;--accent2:#6b7280;--soft:rgba(229,231,235,.15)}
+    .crate-yellow{--accent:#facc15;--accent2:#f59e0b;--soft:rgba(250,204,21,.15)}
+    .crate-red{--accent:#ef4444;--accent2:#991b1b;--soft:rgba(239,68,68,.16)}
+    .crate-blue{--accent:#38bdf8;--accent2:#2563eb;--soft:rgba(56,189,248,.16)}
+    .crate-card{background:radial-gradient(circle at 80% 0%,var(--soft),transparent 36%),linear-gradient(180deg,rgba(24,24,32,.95),rgba(12,12,18,.98));border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+    .crate-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#050507;box-shadow:0 0 26px var(--soft)}
+    .custom-scrollbar::-webkit-scrollbar{width:7px}.custom-scrollbar::-webkit-scrollbar-track{background:#08080d}.custom-scrollbar::-webkit-scrollbar-thumb{background:#10b981;border-radius:20px}
+
+    .tag-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(24,24,32,.96),rgba(12,12,18,.98));}
+    .tag-card:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 80% 0%,var(--tag-soft),transparent 34%);pointer-events:none;}
+    .tag-pill{background:linear-gradient(135deg,var(--tag1),var(--tag2));color:#050507;box-shadow:0 0 28px var(--tag-soft)}
+    .tag-yellow{--tag1:#fde047;--tag2:#f59e0b;--tag-soft:rgba(250,204,21,.18)}
+    .tag-green{--tag1:#86efac;--tag2:#22c55e;--tag-soft:rgba(34,197,94,.18)}
+    .tag-cyan{--tag1:#67e8f9;--tag2:#06b6d4;--tag-soft:rgba(6,182,212,.18)}
+    .tag-orange{--tag1:#fdba74;--tag2:#f97316;--tag-soft:rgba(249,115,22,.18)}
+    .tag-pink{--tag1:#f9a8d4;--tag2:#ec4899;--tag-soft:rgba(236,72,153,.18)}
+    .tag-red{--tag1:#fca5a5;--tag2:#ef4444;--tag-soft:rgba(239,68,68,.18)}
+    .tag-lime{--tag1:#bef264;--tag2:#84cc16;--tag-soft:rgba(132,204,22,.18)}
+    .tag-blue{--tag1:#93c5fd;--tag2:#3b82f6;--tag-soft:rgba(59,130,246,.18)}
+    .tag-purple{--tag1:#c4b5fd;--tag2:#8b5cf6;--tag-soft:rgba(139,92,246,.18)}
+    .tag-amber{--tag1:#fcd34d;--tag2:#d97706;--tag-soft:rgba(217,119,6,.18)}
+
+    .neon-btn{background:linear-gradient(135deg,rgba(16,185,129,.95),rgba(34,211,238,.95));color:#030712;box-shadow:0 0 28px rgba(16,185,129,.22)}
+    .neon-danger{background:linear-gradient(135deg,#fb7185,#ef4444);color:white;box-shadow:0 0 24px rgba(239,68,68,.18)}
+    .input-neon{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);color:white;border-radius:14px;padding:12px 14px;outline:none;width:100%;transition:.2s}
+    .input-neon:focus{border-color:rgba(16,185,129,.75);box-shadow:0 0 0 3px rgba(16,185,129,.08)}
+    .redeem-card{background:radial-gradient(circle at 80% 0%,rgba(16,185,129,.15),transparent 35%),linear-gradient(180deg,rgba(24,24,32,.96),rgba(10,10,16,.98));}
+    .admin-only{display:none}
+    .admin-active .admin-only{display:block}
+  </style>
+</head>
+<body class="premium-bg min-h-screen pb-20 overflow-x-hidden custom-scrollbar selection:bg-emerald-500 selection:text-black">
+
+  <header class="relative border-b border-white/5">
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:46px_46px] opacity-40"></div>
+    <div class="relative w-full max-w-[1220px] mx-auto px-4 pt-10 pb-8">
+      <nav class="glass rounded-2xl px-5 py-4 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center text-black font-header font-black shadow-lg shadow-emerald-950/50">TN</div>
+          <div>
+            <h1 class="font-header text-xl md:text-2xl font-black tracking-widest text-white">TIENETWORK</h1>
+            <p class="font-nav text-[11px] text-emerald-300 tracking-[0.28em] uppercase">Official Premium Webstore</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 font-nav text-xs font-bold uppercase tracking-widest">
+          <a href="#ranks-section" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-black transition">Ranks</a>
+          <a href="#crates-section" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-black transition">Crates</a>
+          <a href="#tags-section" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-black transition">Tags</a>
+          <a href="#coins-section" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-black transition">Coins</a>
+          <a href="https://discord.gg/nkcD4u7w5" target="_blank" class="px-4 py-2 rounded-xl bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500 hover:text-white transition">Discord</a>
+          <button id="authNavBtn" onclick="openAuthModal()" class="px-4 py-2 rounded-xl neon-btn font-black transition">Login</button>
+        </div>
+      </nav>
+
+      <section class="grid lg:grid-cols-12 gap-6 items-center pt-12">
+        <div class="lg:col-span-7">
+          <p class="font-nav text-emerald-300 font-bold uppercase tracking-[0.35em] text-xs mb-3">Minecraft Survival • Ranks • Crates • Coins</p>
+          <h2 class="font-header text-4xl md:text-6xl font-black leading-tight text-white drop-shadow-2xl">Upgrade Your<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-300 to-white">TieNetwork Journey</span></h2>
+          <p class="mt-5 max-w-2xl text-sm md:text-base text-gray-400 leading-relaxed">Premium packages with clean checkout, UPI QR payment, username-based delivery, and Discord verification for safe manual activation.</p>
+          <div class="mt-6 flex flex-wrap gap-3 font-nav text-sm font-bold uppercase tracking-wider">
+            <a href="#crates-section" class="bg-gradient-to-r from-emerald-400 to-cyan-400 text-black px-6 py-3 rounded-xl shadow-lg shadow-emerald-950/40 hover:opacity-90 transition">Shop Crates</a>
+            <button onclick="navigator.clipboard.writeText('play.tienetwork.net'); alert('Server IP copied!')" class="bg-white/5 border border-white/10 text-white px-6 py-3 rounded-xl hover:bg-white/10 transition">Copy Server IP</button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 glass rounded-3xl p-6">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-4"><p class="font-header text-2xl text-white">694</p><p class="font-nav text-xs uppercase tracking-widest text-emerald-300">Online</p></div>
+            <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/20 p-4"><p class="font-header text-2xl text-white">5.5K</p><p class="font-nav text-xs uppercase tracking-widest text-indigo-300">Discord</p></div>
+            <div class="col-span-2 rounded-2xl bg-black/35 border border-white/10 p-5 text-left">
+              <p class="font-nav text-xs uppercase tracking-widest text-gray-500 font-bold">Store Status</p>
+              <div class="mt-2 flex items-center justify-between"><span class="text-white font-bold">Payments</span><span class="text-emerald-300 font-bold">UPI QR Active</span></div>
+              <div class="mt-2 flex items-center justify-between"><span class="text-white font-bold">Delivery</span><span class="text-yellow-300 font-bold">Manual Verify</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="w-full max-w-[1220px] mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <aside class="lg:col-span-3 glass rounded-2xl p-4 sticky top-6">
+      <h3 class="font-header text-[11px] font-black uppercase text-emerald-300 tracking-widest mb-4 px-1">Store Categories</h3>
+      <div class="space-y-2 font-nav text-base font-bold tracking-wide text-gray-300">
+        <a href="#ranks-section" class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/20"><span>👑 Premium Ranks</span><span>→</span></a>
+        <a href="#crates-section" class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 border border-transparent"><span>📦 Crate Packages</span><span class="opacity-40">→</span></a>
+        <a href="#tags-section" class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 border border-transparent"><span>🏷️ Tag Packages</span><span class="opacity-40">→</span></a>
+        <a href="#coins-section" class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 border border-transparent"><span>🪙 Coin Bundles</span><span class="opacity-40">→</span></a>
+        <a href="#redeem-section" class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 border border-transparent"><span>🎁 Redeem Codes</span><span class="opacity-40">→</span></a>
+        <a href="#admin-section" id="adminSideLink" class="admin-only flex items-center justify-between p-3 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20"><span>⚙️ Admin Panel</span><span>→</span></a>
+      </div>
+      <div class="mt-5 rounded-xl bg-black/35 border border-white/10 p-4 text-[11px] text-gray-400 leading-relaxed">Enter your exact Minecraft username before payment. After payment, click confirm and verify in Discord support.</div>
+    </aside>
+
+    <div class="lg:col-span-9 space-y-8">
+      <section id="ranks-section" class="glass rounded-2xl p-6 scroll-mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-white/10">
+          <div><p class="font-nav text-xs font-bold uppercase tracking-[0.28em] text-emerald-300">Premium Access</p><h3 class="font-header text-xl font-black text-white mt-1">Rank Packages</h3></div>
+          <span class="text-[10px] uppercase font-bold text-gray-500">Highest → Lowest</span>
+        </div>
+        <div class="space-y-3">
+          <div class="store-card shine glass rounded-2xl p-4 flex flex-col sm:flex-row justify-between gap-4"><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-green-500/15 border border-green-400/25 flex items-center justify-center text-2xl">🌿</div><div><h4 class="font-header text-sm text-green-300">Tide Rank</h4><p class="text-xs text-gray-500 mt-1">Apex perks, priority cosmetics, and 3,500 bonus coins.</p></div></div><div class="flex items-center justify-between gap-4"><span class="font-header text-white">₹150</span><button onclick="openTransactionModal('Tide Rank','₹150')" class="font-nav bg-emerald-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Purchase</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex flex-col sm:flex-row justify-between gap-4"><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center text-2xl">🌌</div><div><h4 class="font-header text-sm text-cyan-300">Celestial Rank</h4><p class="text-xs text-gray-500 mt-1">High priority tier with 2,000 bonus coins.</p></div></div><div class="flex items-center justify-between gap-4"><span class="font-header text-white">₹100</span><button onclick="openTransactionModal('Celestial Rank','₹100')" class="font-nav bg-emerald-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Purchase</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex flex-col sm:flex-row justify-between gap-4"><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-red-500/15 border border-red-400/25 flex items-center justify-center text-2xl">🐺</div><div><h4 class="font-header text-sm text-red-300">Wolfer Rank</h4><p class="text-xs text-gray-500 mt-1">Elite package with 1,000 bonus coins.</p></div></div><div class="flex items-center justify-between gap-4"><span class="font-header text-white">₹50</span><button onclick="openTransactionModal('Wolfer Rank','₹50')" class="font-nav bg-emerald-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Purchase</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex flex-col sm:flex-row justify-between gap-4"><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-2xl">🔸</div><div><h4 class="font-header text-sm text-amber-300">Dertex Rank</h4><p class="text-xs text-gray-500 mt-1">Nameplate upgrades with 500 bonus coins.</p></div></div><div class="flex items-center justify-between gap-4"><span class="font-header text-white">₹30</span><button onclick="openTransactionModal('Dertex Rank','₹30')" class="font-nav bg-emerald-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Purchase</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex flex-col sm:flex-row justify-between gap-4"><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center text-2xl">🔷</div><div><h4 class="font-header text-sm text-blue-300">Prism Rank</h4><p class="text-xs text-gray-500 mt-1">Starter premium rank with 150 bonus coins.</p></div></div><div class="flex items-center justify-between gap-4"><span class="font-header text-white">₹15</span><button onclick="openTransactionModal('Prism Rank','₹15')" class="font-nav bg-emerald-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Purchase</button></div></div>
+        </div>
+      </section>
+
+      <section id="crates-section" class="glass rounded-2xl p-6 scroll-mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-white/10">
+          <div><p class="font-nav text-xs font-bold uppercase tracking-[0.28em] text-yellow-300">Limited Drops</p><h3 class="font-header text-xl font-black text-white mt-1">Crate Packages</h3></div>
+          <span class="text-[10px] uppercase font-bold text-gray-500">Furious • Husk • Killer • Neon</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="crate-card crate-whitegray store-card shine rounded-3xl p-5"><div class="flex items-start justify-between"><div><span class="crate-badge font-header text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">White → Gray</span><h4 class="font-header text-xl text-white mt-4">Furious Crate</h4><p class="text-xs text-gray-400 mt-2 leading-relaxed">Clean starter crate with useful survival rewards and balanced bonus drops.</p></div><div class="text-4xl">🤍</div></div><div class="mt-5 flex items-center justify-between"><span class="font-header text-white">₹20</span><button onclick="openTransactionModal('Furious Crate Package','₹20')" class="font-nav bg-white text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Buy Crate</button></div></div>
+          <div class="crate-card crate-yellow store-card shine rounded-3xl p-5"><div class="flex items-start justify-between"><div><span class="crate-badge font-header text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">Yellow</span><h4 class="font-header text-xl text-yellow-200 mt-4">Husk Crate</h4><p class="text-xs text-gray-400 mt-2 leading-relaxed">Golden crate pack made for coins, keys, boosters, and economy rewards.</p></div><div class="text-4xl">💛</div></div><div class="mt-5 flex items-center justify-between"><span class="font-header text-white">₹50</span><button onclick="openTransactionModal('Husk Crate Package','₹50')" class="font-nav bg-yellow-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Buy Crate</button></div></div>
+          <div class="crate-card crate-red store-card shine rounded-3xl p-5"><div class="flex items-start justify-between"><div><span class="crate-badge font-header text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">Killer Red</span><h4 class="font-header text-xl text-red-300 mt-4">Killer Crate</h4><p class="text-xs text-gray-400 mt-2 leading-relaxed">Aggressive high-value crate for combat items, rare drops, and stronger rewards.</p></div><div class="text-4xl">❤️</div></div><div class="mt-5 flex items-center justify-between"><span class="font-header text-white">₹100</span><button onclick="openTransactionModal('Killer Crate Package','₹100')" class="font-nav bg-red-500 text-white font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Buy Crate</button></div></div>
+          <div class="crate-card crate-blue store-card shine rounded-3xl p-5"><div class="flex items-start justify-between"><div><span class="crate-badge font-header text-[10px] px-3 py-1 rounded-full uppercase tracking-widest">Neon Blue</span><h4 class="font-header text-xl text-sky-300 mt-4">Neon Crate</h4><p class="text-xs text-gray-400 mt-2 leading-relaxed">Premium futuristic crate with shiny drops, cosmetic style, and max-value rewards.</p></div><div class="text-4xl">💙</div></div><div class="mt-5 flex items-center justify-between"><span class="font-header text-white">₹150</span><button onclick="openTransactionModal('Neon Crate Package','₹150')" class="font-nav bg-sky-400 text-black font-extrabold px-5 py-2.5 rounded-xl uppercase tracking-wider">Buy Crate</button></div></div>
+        </div>
+      </section>
+
+
+      <section id="tags-section" class="glass rounded-2xl p-6 scroll-mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-white/10">
+          <div><p class="font-nav text-xs font-bold uppercase tracking-[0.28em] text-pink-300">Name Cosmetics</p><h3 class="font-header text-xl font-black text-white mt-1">Tag Packages</h3></div>
+          <span class="text-[10px] uppercase font-bold text-gray-500">Chat • Tab • Profile Style</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="tag-card tag-yellow store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">MOST POPULAR</span>
+                <h4 class="font-header text-sm text-white mt-4">Most Popular Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Server favorite display tag with clean premium visibility.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹15</span>
+              <button onclick="openTransactionModal('Most Popular Tag Package','₹15')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-green store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">BEST VALUE</span>
+                <h4 class="font-header text-sm text-white mt-4">Best Value Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Low-cost colored profile tag for chat and tab style.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹20</span>
+              <button onclick="openTransactionModal('Best Value Tag Package','₹20')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-cyan store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">PREMIUM</span>
+                <h4 class="font-header text-sm text-white mt-4">Premium Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Sharp premium tag with brighter lobby presence.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹30</span>
+              <button onclick="openTransactionModal('Premium Tag Package','₹30')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-orange store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">FEATURED</span>
+                <h4 class="font-header text-sm text-white mt-4">Featured Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Featured supporter tag for active players.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹40</span>
+              <button onclick="openTransactionModal('Featured Tag Package','₹40')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-pink store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">EXCLUSIVE</span>
+                <h4 class="font-header text-sm text-white mt-4">Exclusive Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Special exclusive tag for unique identity.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹50</span>
+              <button onclick="openTransactionModal('Exclusive Tag Package','₹50')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-red store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">LIMITED EDITION</span>
+                <h4 class="font-header text-sm text-white mt-4">Limited Edition Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Limited-time collectible tag with rare look.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹60</span>
+              <button onclick="openTransactionModal('Limited Edition Tag Package','₹60')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-lime store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">COMMUNITY FAVORITE</span>
+                <h4 class="font-header text-sm text-white mt-4">Community Favorite Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Friendly community tag for regular players.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹25</span>
+              <button onclick="openTransactionModal('Community Favorite Tag Package','₹25')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-blue store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">TOP PICK</span>
+                <h4 class="font-header text-sm text-white mt-4">Top Pick Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Clean top-pick tag for stylish profiles.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹25</span>
+              <button onclick="openTransactionModal('Top Pick Tag Package','₹25')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-purple store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">ELITE</span>
+                <h4 class="font-header text-sm text-white mt-4">Elite Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">High-status elite tag for serious players.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹100</span>
+              <button onclick="openTransactionModal('Elite Tag Package','₹100')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+          <div class="tag-card tag-amber store-card shine glass rounded-2xl p-4 border border-white/10">
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <span class="tag-pill font-header text-[9px] px-3 py-1 rounded-full uppercase tracking-widest">LEGENDARY</span>
+                <h4 class="font-header text-sm text-white mt-4">Legendary Tag</h4>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">Top legendary tag with premium flex value.</p>
+              </div>
+              <div class="text-3xl">🏷️</div>
+            </div>
+            <div class="relative z-10 mt-5 flex items-center justify-between">
+              <span class="font-header text-white">₹150</span>
+              <button onclick="openTransactionModal('Legendary Tag Package','₹150')" class="font-nav bg-white/10 hover:bg-emerald-400 hover:text-black text-white border border-white/10 font-extrabold px-4 py-2 rounded-xl uppercase tracking-wider text-[10px] transition">Buy Tag</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="redeem-section" class="glass rounded-2xl p-6 scroll-mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-white/10">
+          <div>
+            <p class="font-nav text-xs font-bold uppercase tracking-[0.28em] text-emerald-300">Gift Rewards</p>
+            <h3 class="font-header text-xl font-black text-white mt-1">Redeem Codes</h3>
+          </div>
+          <span class="font-nav text-xs uppercase tracking-widest text-gray-500 font-bold">Login required</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="redeem-card store-card shine rounded-3xl p-5 border border-emerald-400/15">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/25 flex items-center justify-center text-2xl">🎁</div>
+              <div>
+                <h4 class="font-header text-white text-base">Claim a Code</h4>
+                <p class="text-xs text-gray-500">Enter your code and Minecraft username.</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <input id="redeemUsername" class="input-neon text-sm" placeholder="Minecraft username">
+              <input id="redeemCodeInput" class="input-neon text-sm uppercase" placeholder="Enter redeem code">
+              <button onclick="redeemCode()" class="font-nav w-full neon-btn font-extrabold py-3 rounded-xl uppercase tracking-widest text-xs">Redeem Reward</button>
+              <p id="redeemMessage" class="text-xs text-gray-400 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-5 border border-white/10">
+            <h4 class="font-header text-white text-base mb-3">Available Code Types</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs" id="publicCodesList"></div>
+            <p class="text-[11px] text-gray-500 mt-4 leading-relaxed">Codes can be redeemed once per login account in this browser. Admin can manage extra codes in the admin panel.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-section" class="admin-only glass rounded-2xl p-6 scroll-mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-white/10">
+          <div>
+            <p class="font-nav text-xs font-bold uppercase tracking-[0.28em] text-cyan-300">Owner Control</p>
+            <h3 class="font-header text-xl font-black text-white mt-1">Admin Panel</h3>
+          </div>
+          <span class="font-nav text-xs uppercase tracking-widest text-emerald-300 font-bold">aaravsrivastava142@gmail.com</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="glass rounded-3xl p-5 border border-cyan-400/15">
+            <h4 class="font-header text-white mb-3">Add Redeem Code</h4>
+            <div class="space-y-3">
+              <input id="adminCode" class="input-neon text-sm uppercase" placeholder="CODE NAME e.g. TIEVIP25">
+              <input id="adminReward" class="input-neon text-sm" placeholder="Reward e.g. VIP Tag + 500 Coins">
+              <button onclick="adminAddCode()" class="font-nav w-full neon-btn font-extrabold py-3 rounded-xl uppercase tracking-widest text-xs">Add Code</button>
+              <p id="adminMessage" class="text-xs text-gray-400"></p>
+            </div>
+          </div>
+          <div class="glass rounded-3xl p-5 border border-white/10">
+            <h4 class="font-header text-white mb-3">All Codes</h4>
+            <div id="adminCodesList" class="space-y-2 text-xs max-h-72 overflow-auto custom-scrollbar pr-1"></div>
+          </div>
+          <div class="lg:col-span-2 glass rounded-3xl p-5 border border-white/10">
+            <h4 class="font-header text-white mb-3">Redeem Logs</h4>
+            <div id="redeemLogsList" class="space-y-2 text-xs max-h-72 overflow-auto custom-scrollbar pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="coins-section" class="glass rounded-2xl p-6 scroll-mt-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-5 border-b border-white/10">
+          <div><p class="font-nav text-xs font-bold uppercase tracking-[0.28em] text-yellow-300">Economy</p><h3 class="font-header text-xl font-black text-white mt-1">Coin Bundles</h3></div>
+          <span class="text-[10px] uppercase font-bold text-gray-500">Instant manual delivery</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="store-card shine glass rounded-2xl p-4 flex justify-between items-center"><div><h4 class="font-header text-sm text-white">1,000 Coins</h4><p class="text-xs text-gray-500 mt-1">Starter Economy Drop</p></div><div class="text-right"><p class="font-header text-yellow-300 mb-2">₹25</p><button onclick="openTransactionModal('1,000 Coins Package','₹25')" class="font-nav bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg uppercase">Add</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex justify-between items-center"><div><h4 class="font-header text-sm text-white">5,000 Coins</h4><p class="text-xs text-gray-500 mt-1">Adventurer Wallet Core</p></div><div class="text-right"><p class="font-header text-yellow-300 mb-2">₹80</p><button onclick="openTransactionModal('5,000 Coins Package','₹80')" class="font-nav bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg uppercase">Add</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex justify-between items-center"><div><h4 class="font-header text-sm text-white">10,000 Coins</h4><p class="text-xs text-gray-500 mt-1">Value Treasury Booster</p></div><div class="text-right"><p class="font-header text-yellow-300 mb-2">₹120</p><button onclick="openTransactionModal('10,000 Coins Package','₹120')" class="font-nav bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg uppercase">Add</button></div></div>
+          <div class="store-card shine glass rounded-2xl p-4 flex justify-between items-center"><div><h4 class="font-header text-sm text-white">20,000 Coins</h4><p class="text-xs text-gray-500 mt-1">Imperial Vault Hoard</p></div><div class="text-right"><p class="font-header text-yellow-300 mb-2">₹150</p><button onclick="openTransactionModal('20,000 Coins Package','₹150')" class="font-nav bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg uppercase">Add</button></div></div>
+        </div>
+      </section>
+
+      <section class="glass rounded-2xl p-6 text-xs leading-relaxed text-gray-400 space-y-4">
+        <h3 class="font-header text-[11px] font-black uppercase text-emerald-300 tracking-widest">Purchase Information</h3>
+        <p>All orders require your exact Minecraft username. Scan the generated UPI QR, complete payment, then click confirm to open Discord support with your order details copied.</p>
+        <p class="text-rose-300">Payments are manually checked by staff. Do not click confirm without paying.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="w-full text-center text-[11px] text-gray-600 mt-16 space-y-1.5 px-4">
+    <p class="font-header font-bold tracking-wider opacity-80">Copyright &copy; 2026 TieNetwork. All Rights Reserved.</p>
+    <p class="max-w-md mx-auto opacity-50 text-xs leading-relaxed">Not affiliated with Mojang or Microsoft. All rewards are server-based virtual items.</p>
+  </footer>
+
+
+  <div id="authModal" class="fixed inset-0 z-[70] bg-black/90 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="authCard" class="glass w-full max-w-md rounded-3xl p-6 relative transform scale-95 transition-transform duration-300 bg-[#111119]">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl transition-colors">&times;</button>
+      <div class="mb-5 border-b border-white/10 pb-4">
+        <span class="font-nav text-xs uppercase tracking-widest text-cyan-300 font-bold">TieNetwork Account</span>
+        <h3 class="font-header text-lg font-black tracking-wide text-white mt-1">Login / Register</h3>
+      </div>
+      <div class="space-y-4">
+        <div class="rounded-2xl bg-black/35 border border-white/10 p-2 grid grid-cols-2 gap-2">
+          <button id="loginTabBtn" onclick="setAuthMode('login')" class="font-nav neon-btn font-extrabold py-2.5 rounded-xl uppercase tracking-widest text-xs">Login</button>
+          <button id="registerTabBtn" onclick="setAuthMode('register')" class="font-nav bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 font-extrabold py-2.5 rounded-xl uppercase tracking-widest text-xs">Register</button>
+        </div>
+
+        <div id="registerFields" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="authFirstName" type="text" class="input-neon text-sm" placeholder="First Name">
+            <input id="authLastName" type="text" class="input-neon text-sm" placeholder="Last Name">
+          </div>
+          <input id="authRegEmail" type="email" class="input-neon text-sm" placeholder="Email Address">
+          <input id="authUsername" type="text" class="input-neon text-sm" placeholder="Minecraft Username">
+          <input id="authRegPassword" type="password" class="input-neon text-sm" placeholder="Password">
+          <input id="authConfirmPassword" type="password" class="input-neon text-sm" placeholder="Confirm Password">
+          <button onclick="registerUser()" class="font-nav w-full neon-btn font-extrabold py-3 rounded-xl uppercase tracking-widest text-xs">Create Account</button>
+        </div>
+
+        <div id="loginFields" class="space-y-3">
+          <input id="authEmail" type="email" class="input-neon text-sm" placeholder="Email Address">
+          <input id="authPassword" type="password" class="input-neon text-sm" placeholder="Password">
+          <button onclick="loginUser()" class="font-nav w-full neon-btn font-extrabold py-3 rounded-xl uppercase tracking-widest text-xs">Login</button>
+        </div>
+
+        <p id="authMessage" class="text-xs text-gray-400 leading-relaxed"></p>
+        <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/20 p-3 text-[11px] text-cyan-100 leading-relaxed">Admin panel unlocks only when logged in with <b>aaravsrivastava142@gmail.com</b>. Normal users cannot see the admin section.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="glass w-full max-w-md rounded-3xl p-6 relative transform scale-95 transition-transform duration-300 bg-[#111119]" id="modalCard">
+      <button onclick="closeTransactionModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-2xl transition-colors">&times;</button>
+      <div class="mb-5 border-b border-white/10 pb-4">
+        <span class="font-nav text-xs uppercase tracking-widest text-emerald-300 font-bold">Secure Checkout</span>
+        <h3 class="font-header text-lg font-black tracking-wide text-white mt-1" id="modalItemTitle">Selected Package</h3>
+      </div>
+      <div id="stepUsername" class="space-y-4 text-xs">
+        <div><label class="block text-gray-400 font-bold tracking-wide uppercase text-[10px] mb-2">Minecraft Username</label><input id="playerUsername" type="text" required placeholder="Enter your exact username" class="w-full bg-black/50 border border-white/10 focus:border-emerald-400 text-white text-sm px-4 py-3 rounded-xl outline-none tracking-wide transition-colors"></div>
+        <div class="bg-black/30 border border-emerald-500/10 rounded-xl p-3 text-[11px] text-gray-400 leading-relaxed">Selected: <span id="summaryItemName" class="text-white font-bold">None</span><br>Amount: <span id="summaryItemCost" class="text-emerald-300 font-bold">₹0</span></div>
+        <button onclick="showPaymentStep()" class="font-nav w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-green-400 hover:opacity-90 text-black font-extrabold py-3.5 rounded-xl uppercase tracking-widest text-xs shadow-lg shadow-emerald-950/40">Continue To Payment</button>
+      </div>
+      <div id="stepPayment" class="hidden space-y-4 text-xs">
+        <div class="bg-black/40 border border-white/10 rounded-2xl p-4 text-center">
+          <p class="font-header text-[11px] uppercase tracking-widest text-emerald-300 mb-3">Scan And Pay</p>
+          <div class="mx-auto bg-white p-3 rounded-xl w-fit shadow-lg"><img id="upiQrImage" src="" alt="UPI Payment QR" class="w-52 h-52 rounded-lg"></div>
+          <p class="mt-3 text-gray-400 text-[11px]">Pay exactly <span id="qrAmountText" class="text-emerald-300 font-bold">₹0</span> for <span id="qrUsernameText" class="text-white font-bold">Player</span></p>
+          <a id="upiPayLink" href="#" class="font-nav inline-block mt-3 bg-white/5 hover:bg-emerald-400 hover:text-black text-emerald-300 font-bold px-4 py-2 rounded-lg uppercase tracking-wider text-[10px] border border-emerald-500/20">Open UPI App</a>
+        </div>
+        <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-3 text-yellow-100 text-[11px] leading-relaxed">After payment, click confirm. Discord will open and your order details will be copied for support verification.</div>
+        <button onclick="confirmPaymentOpenDiscord()" class="font-nav w-full bg-gradient-to-r from-green-400 to-emerald-400 hover:opacity-90 text-black font-extrabold py-3.5 rounded-xl uppercase tracking-widest text-xs shadow-lg shadow-emerald-950/40">✅ Confirm Payment</button>
+        <button onclick="backToUsernameStep()" class="font-nav w-full bg-white/5 hover:bg-white/10 text-gray-300 font-bold py-2.5 rounded-xl uppercase tracking-widest text-[10px] border border-white/10">Back</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="successPopup" class="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="successCard" class="glass w-full max-w-lg rounded-3xl p-7 relative transform scale-95 transition-transform duration-300 bg-[#10161a] border border-emerald-400/20 text-center overflow-hidden">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-72 bg-emerald-400/20 blur-[80px] rounded-full pointer-events-none"></div>
+      <div class="relative z-10">
+        <div class="mx-auto w-16 h-16 rounded-full bg-emerald-400 text-black flex items-center justify-center text-3xl shadow-lg shadow-emerald-900/50 mb-5">✓</div>
+        <p class="font-nav text-xs uppercase tracking-[0.35em] text-emerald-300 font-bold">Payment Submitted</p>
+        <h3 class="font-header text-2xl font-black text-white mt-2">Payment Successfully Done</h3>
+        <p class="text-gray-300 text-sm leading-relaxed mt-4">
+          Please note your payment is successfully done. You will get your rank, tag, coins, crate, or any other reward shortly soon.
+        </p>
+        <p class="text-gray-500 text-xs leading-relaxed mt-3">
+          If you do not receive it, please contact our staff team on Discord with your username and payment screenshot.
+        </p>
+        <div class="mt-5 bg-black/35 border border-white/10 rounded-2xl p-4 text-left text-xs text-gray-400 leading-relaxed">
+          <p><span class="text-white font-bold">Username:</span> <span id="successUsername">Player</span></p>
+          <p><span class="text-white font-bold">Package:</span> <span id="successItem">Selected Package</span></p>
+          <p><span class="text-white font-bold">Amount:</span> <span id="successAmount" class="text-emerald-300 font-bold">₹0</span></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+          <button onclick="closeSuccessPopup()" class="font-nav w-full bg-gradient-to-r from-green-400 to-emerald-400 hover:opacity-90 text-black font-extrabold py-3 rounded-xl uppercase tracking-widest text-xs">Done</button>
+          <a href="https://discord.gg/nkcD4u7w5" target="_blank" class="font-nav w-full bg-white/5 hover:bg-indigo-500 hover:text-white text-gray-300 font-bold py-3 rounded-xl uppercase tracking-widest text-xs border border-white/10 text-center">Contact Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const checkoutModal=document.getElementById('checkoutModal'),modalCard=document.getElementById('modalCard'),modalItemTitle=document.getElementById('modalItemTitle'),stepUsername=document.getElementById('stepUsername'),stepPayment=document.getElementById('stepPayment'),playerUsername=document.getElementById('playerUsername'),summaryItemName=document.getElementById('summaryItemName'),summaryItemCost=document.getElementById('summaryItemCost'),upiQrImage=document.getElementById('upiQrImage'),upiPayLink=document.getElementById('upiPayLink'),qrAmountText=document.getElementById('qrAmountText'),qrUsernameText=document.getElementById('qrUsernameText'),successPopup=document.getElementById('successPopup'),successCard=document.getElementById('successCard'),successUsername=document.getElementById('successUsername'),successItem=document.getElementById('successItem'),successAmount=document.getElementById('successAmount');
+    let selectedItemName='',selectedItemPrice='';
+    const UPI_ID='rockingaarav@fam';
+    const PAYEE_NAME='TieNetwork';
+    const DISCORD_INVITE='https://discord.gg/nkcD4u7w5';
+    function getNumberAmount(priceText){return priceText.replace(/[₹,\s]/g,'')}
+    function openTransactionModal(name,price){selectedItemName=name;selectedItemPrice=price;modalItemTitle.innerText=name;summaryItemName.innerText=name;summaryItemCost.innerText=price;playerUsername.value='';stepUsername.classList.remove('hidden');stepPayment.classList.add('hidden');checkoutModal.classList.remove('opacity-0','pointer-events-none');modalCard.classList.remove('scale-95')}
+    function showPaymentStep(){const username=playerUsername.value.trim();if(username.length<3){alert('Please enter a valid Minecraft username.');return}const amount=getNumberAmount(selectedItemPrice);const upiLink='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(PAYEE_NAME)+'&am='+encodeURIComponent(amount)+'&cu=INR&tn='+encodeURIComponent('TieNetwork Order | '+username+' | '+selectedItemName);upiQrImage.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(upiLink);upiPayLink.href=upiLink;qrAmountText.innerText=selectedItemPrice;qrUsernameText.innerText=username;stepUsername.classList.add('hidden');stepPayment.classList.remove('hidden')}
+    function backToUsernameStep(){stepPayment.classList.add('hidden');stepUsername.classList.remove('hidden')}
+    function confirmPaymentOpenDiscord(){const username=playerUsername.value.trim();successUsername.innerText=username;successItem.innerText=selectedItemName;successAmount.innerText=selectedItemPrice;const text='Payment Submitted\nUsername: '+username+'\nItem: '+selectedItemName+'\nAmount: '+selectedItemPrice+'\nPlease verify my payment if the reward is not delivered shortly.';navigator.clipboard.writeText(text).catch(()=>{});closeTransactionModal();showSuccessPopup()}
+    function closeTransactionModal(){checkoutModal.classList.add('opacity-0','pointer-events-none');modalCard.classList.add('scale-95')}
+    function showSuccessPopup(){successPopup.classList.remove('opacity-0','pointer-events-none');successCard.classList.remove('scale-95')}
+    function closeSuccessPopup(){successPopup.classList.add('opacity-0','pointer-events-none');successCard.classList.add('scale-95')}
+
+
+    const ADMIN_EMAIL='aaravsrivastava142@gmail.com';
+    const DEFAULT_CODES=[
+      {code:'TIEWELCOME',reward:'Welcome Tag + 250 Coins'},
+      {code:'NEONSTART',reward:'Neon Starter Tag'},
+      {code:'CRATEBOOST',reward:'1 Husk Crate Key'},
+      {code:'FURIOUS10',reward:'Furious Crate Discount Reward'},
+      {code:'KILLERDROP',reward:'Killer Tag Trial'},
+      {code:'TIEVIP25',reward:'VIP Tag + 500 Coins'},
+      {code:'COMMUNITY',reward:'Community Favorite Tag'},
+      {code:'LEGENDARYTN',reward:'Legendary Cosmetic Tag'}
+    ];
+    function getUsers(){return JSON.parse(localStorage.getItem('tn_users')||'{}')}
+    function saveUsers(users){localStorage.setItem('tn_users',JSON.stringify(users))}
+    function getCurrentUser(){return localStorage.getItem('tn_current_user')||''}
+    function getCodes(){let codes=JSON.parse(localStorage.getItem('tn_codes')||'null');if(!codes){codes=DEFAULT_CODES;localStorage.setItem('tn_codes',JSON.stringify(codes))}return codes}
+    function saveCodes(codes){localStorage.setItem('tn_codes',JSON.stringify(codes))}
+    function getLogs(){return JSON.parse(localStorage.getItem('tn_redeem_logs')||'[]')}
+    function saveLogs(logs){localStorage.setItem('tn_redeem_logs',JSON.stringify(logs))}
+    const authModal=document.getElementById('authModal'),authCard=document.getElementById('authCard'),authMessage=document.getElementById('authMessage'),authNavBtn=document.getElementById('authNavBtn');
+    const loginFields=document.getElementById('loginFields'),registerFields=document.getElementById('registerFields'),loginTabBtn=document.getElementById('loginTabBtn'),registerTabBtn=document.getElementById('registerTabBtn');
+    const authEmail=document.getElementById('authEmail'),authPassword=document.getElementById('authPassword'),authFirstName=document.getElementById('authFirstName'),authLastName=document.getElementById('authLastName'),authRegEmail=document.getElementById('authRegEmail'),authUsername=document.getElementById('authUsername'),authRegPassword=document.getElementById('authRegPassword'),authConfirmPassword=document.getElementById('authConfirmPassword');
+    function setAuthMode(mode){authMessage.innerText='';const isRegister=mode==='register';registerFields.classList.toggle('hidden',!isRegister);loginFields.classList.toggle('hidden',isRegister);registerTabBtn.className=isRegister?'font-nav neon-btn font-extrabold py-2.5 rounded-xl uppercase tracking-widest text-xs':'font-nav bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 font-extrabold py-2.5 rounded-xl uppercase tracking-widest text-xs';loginTabBtn.className=!isRegister?'font-nav neon-btn font-extrabold py-2.5 rounded-xl uppercase tracking-widest text-xs':'font-nav bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 font-extrabold py-2.5 rounded-xl uppercase tracking-widest text-xs'}
+    function openAuthModal(){setAuthMode('login');authModal.classList.remove('opacity-0','pointer-events-none');authCard.classList.remove('scale-95')}
+    function closeAuthModal(){authModal.classList.add('opacity-0','pointer-events-none');authCard.classList.add('scale-95')}
+    function registerUser(){const first=authFirstName.value.trim();const last=authLastName.value.trim();const email=authRegEmail.value.trim().toLowerCase();const username=authUsername.value.trim();const pass=authRegPassword.value;const confirm=authConfirmPassword.value;if(first.length<2||last.length<2){authMessage.innerText='Enter your first name and last name.';return}if(!email.includes('@')||!email.includes('.')){authMessage.innerText='Enter a valid email address.';return}if(username.length<3){authMessage.innerText='Enter a valid Minecraft username.';return}if(pass.length<4){authMessage.innerText='Password must be at least 4 characters.';return}if(pass!==confirm){authMessage.innerText='Password and confirm password do not match.';return}const users=getUsers();if(users[email]){authMessage.innerText='Account already exists. Please login.';setAuthMode('login');authEmail.value=email;return}users[email]={firstName:first,lastName:last,email,username,password:pass,role:email===ADMIN_EMAIL?'admin':'user',created:new Date().toLocaleString()};saveUsers(users);localStorage.setItem('tn_current_user',email);closeAuthModal();refreshAccountUI()}
+    function loginUser(){const email=authEmail.value.trim().toLowerCase();const pass=authPassword.value;const users=getUsers();if(!users[email]||users[email].password!==pass){authMessage.innerText='Wrong email or password.';return}localStorage.setItem('tn_current_user',email);closeAuthModal();refreshAccountUI()}
+    function logoutUser(){localStorage.removeItem('tn_current_user');document.body.classList.remove('admin-active');refreshAccountUI()}
+    function isAdmin(){return getCurrentUser()===ADMIN_EMAIL}
+    function refreshAccountUI(){const email=getCurrentUser();document.body.classList.toggle('admin-active',isAdmin());if(location.hash==='#admin-section'&&!isAdmin()){location.hash='#redeem-section'}if(authNavBtn){authNavBtn.innerText=email?('Logout: '+email.split('@')[0]):'Login';authNavBtn.onclick=email?logoutUser:openAuthModal}renderPublicCodes();renderAdminPanel()}
+    function renderPublicCodes(){const box=document.getElementById('publicCodesList');if(!box)return;box.innerHTML=getCodes().map(c=>'<div class="rounded-xl bg-black/35 border border-white/10 p-3"><p class="font-header text-emerald-300">'+c.code+'</p><p class="text-gray-500 mt-1">'+c.reward+'</p></div>').join('')}
+    function redeemCode(){const email=getCurrentUser();if(!email){openAuthModal();document.getElementById('redeemMessage').innerText='Please login or register before redeeming a code.';return}const username=document.getElementById('redeemUsername').value.trim();const code=document.getElementById('redeemCodeInput').value.trim().toUpperCase();const msg=document.getElementById('redeemMessage');if(username.length<3||!code){msg.innerText='Enter Minecraft username and redeem code.';return}const codes=getCodes();const found=codes.find(c=>c.code===code);if(!found){msg.innerText='Invalid redeem code.';return}const key='tn_redeemed_'+email+'_'+code;if(localStorage.getItem(key)){msg.innerText='You already redeemed this code on this account.';return}localStorage.setItem(key,'yes');const logs=getLogs();logs.unshift({email,username,code,reward:found.reward,time:new Date().toLocaleString()});saveLogs(logs);msg.innerText='✅ Code redeemed: '+found.reward+'. Contact staff if reward is not added shortly.';renderAdminPanel()}
+    function adminAddCode(){if(!isAdmin()){return}const code=document.getElementById('adminCode').value.trim().toUpperCase();const reward=document.getElementById('adminReward').value.trim();const msg=document.getElementById('adminMessage');if(!code||!reward){msg.innerText='Add both code and reward.';return}const codes=getCodes();if(codes.some(c=>c.code===code)){msg.innerText='Code already exists.';return}codes.unshift({code,reward});saveCodes(codes);msg.innerText='✅ Code added.';document.getElementById('adminCode').value='';document.getElementById('adminReward').value='';renderPublicCodes();renderAdminPanel()}
+    function adminDeleteCode(code){if(!isAdmin()){return}saveCodes(getCodes().filter(c=>c.code!==code));renderPublicCodes();renderAdminPanel()}
+    function renderAdminPanel(){const codeBox=document.getElementById('adminCodesList'),logBox=document.getElementById('redeemLogsList');if(!isAdmin()){if(codeBox)codeBox.innerHTML='';if(logBox)logBox.innerHTML='';return}if(codeBox){codeBox.innerHTML=getCodes().map(c=>'<div class="flex items-center justify-between gap-3 rounded-xl bg-black/35 border border-white/10 p-3"><div><p class="font-header text-cyan-300">'+c.code+'</p><p class="text-gray-500">'+c.reward+'</p></div><button onclick="adminDeleteCode(\''+c.code+'\')" class="neon-danger px-3 py-2 rounded-lg font-nav font-bold uppercase text-[10px]">Delete</button></div>').join('')}if(logBox){const logs=getLogs();logBox.innerHTML=logs.length?logs.map(l=>'<div class="rounded-xl bg-black/35 border border-white/10 p-3"><p><b class="text-white">'+l.username+'</b> redeemed <b class="text-emerald-300">'+l.code+'</b></p><p class="text-gray-500">'+l.reward+' • '+l.email+' • '+l.time+'</p></div>').join(''):'<p class="text-gray-500">No redeem logs yet.</p>'}}
+    refreshAccountUI();
+
+    window.onclick=function(event){if(event.target==checkoutModal){closeTransactionModal()} if(event.target==successPopup){closeSuccessPopup()} if(event.target==authModal){closeAuthModal()}}
+  </script>
+</body>
+</html>
